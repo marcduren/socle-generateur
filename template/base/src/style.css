@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "socle-ui/tailwind.css";
+@import "socle-ui-table/tailwind.css"; /* @table */
+
+/*
+ * Tokens de socle-ui, à redéfinir pour adapter les composants à l'application.
+ * La liste complète est dans le README de socle-ui, section « Personnalisation ».
+ */
+:root {
+  /* --socle-color-accent: var(--color-indigo-600); */
+  /* --socle-radius: 0.25rem; */
+}

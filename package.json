@@ -1,0 +1,40 @@
+{
+  "name": "socle-generateur",
+  "version": "0.1.0",
+  "description": "Crée un projet Vite + Vue 3 + Tailwind CSS v4 + socle-ui, avec en option les tableaux socle-ui-table.",
+  "license": "MIT",
+  "author": "Marc DUREN",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcduren/socle-generateur.git"
+  },
+  "homepage": "https://github.com/marcduren/socle-generateur#readme",
+  "bugs": {
+    "url": "https://github.com/marcduren/socle-generateur/issues"
+  },
+  "type": "module",
+  "bin": {
+    "socle-generateur": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "generer.js",
+    "versions.js",
+    "template",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20.16"
+  },
+  "keywords": [
+    "socle-ui",
+    "vue",
+    "vite",
+    "tailwindcss",
+    "scaffold",
+    "generator"
+  ]
+}
