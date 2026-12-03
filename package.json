@@ -1,6 +1,6 @@
 {
   "name": "socle-generateur",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Crée un projet Vite + Vue 3 + Tailwind CSS v4 + socle-ui, avec en option les tableaux socle-ui-table.",
   "license": "MIT",
   "author": "Marc DUREN",
