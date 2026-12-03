@@ -12,10 +12,11 @@ const aide = `Utilisation : socle-generateur [dossier] [options]
 Crée un projet Vite + Vue 3 + Tailwind CSS v4 + socle-ui.
 
 Options :
+  --rapport / --no-rapport    Modèle rapport : entête fixe avec la période (début et fin du mois)
   --table / --no-table        Ajoute (ou non) les tableaux socle-ui-table
   --install / --no-install    Installe (ou non) les dépendances
   --git / --no-git            Initialise (ou non) un dépôt Git
-  -y, --yes                   Sans question : réponses par défaut (dossier mon-app, sans tableaux, installation, Git)
+  -y, --yes                   Sans question : réponses par défaut (dossier mon-app, sans rapport, sans tableaux, installation, Git)
   -h, --help                  Affiche cette aide
   -v, --version               Affiche la version
 
@@ -26,6 +27,7 @@ const { values, positionals } = parseArgs({
   allowNegative: true,
   options: {
     table: { type: 'boolean' },
+    rapport: { type: 'boolean' },
     install: { type: 'boolean' },
     git: { type: 'boolean' },
     yes: { type: 'boolean', short: 'y' },
@@ -67,13 +69,15 @@ while (!dossier || !dossierUtilisable(dossier)) {
   dossier = await demander('Nom du projet :', 'mon-app')
 }
 
+const rapport = values.rapport ?? (interactif ? await confirmer('Utiliser le modèle rapport (entête avec la période) ?', false) : false)
 const table = values.table ?? (interactif ? await confirmer('Ajouter les tableaux (socle-ui-table) ?', false) : false)
 const installer = values.install ?? (interactif ? await confirmer(`Installer les dépendances (${gestionnaire} install) ?`, true) : true)
 const git = values.git ?? (interactif ? await confirmer('Initialiser un dépôt Git ?', true) : true)
 rl?.close()
 
-const { dossier: cible } = genererProjet({ dossier, table })
-console.log(`\nProjet créé dans ${gras(cible)}${table ? ', avec socle-ui-table' : ''}.`)
+const { dossier: cible } = genererProjet({ dossier, table, rapport })
+const extras = [rapport && 'modèle rapport', table && 'socle-ui-table'].filter(Boolean)
+console.log(`\nProjet créé dans ${gras(cible)}${extras.length ? `, avec ${extras.join(' et ')}` : ''}.`)
 
 function lancer(commande, args) {
   const r = spawnSync(commande, args, { cwd: cible, stdio: 'inherit', shell: process.platform === 'win32' })

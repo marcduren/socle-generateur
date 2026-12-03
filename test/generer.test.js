@@ -44,6 +44,25 @@ test('projet avec tableaux', () => {
   assert.doesNotMatch(lire(dossier, 'src/App.vue'), /@table/)
 })
 
+test('modèle rapport', () => {
+  const { dossier } = genererProjet({ dossier: join(tmp, 'rapport'), table: true, rapport: true })
+  const app = lire(dossier, 'src/App.vue')
+  assert.match(app, /<EnteteRapport v-model:debut="debut" v-model:fin="fin" titre="rapport" \/>/)
+  assert.match(app, /<TableauExemple \/>\n/)
+  assert.doesNotMatch(app, /@table/)
+  assert.match(lire(dossier, 'src/components/EnteteRapport.vue'), /class="fixed inset-x-0 top-0 z-10 flex h-14/)
+  assert.ok(existsSync(join(dossier, 'src/periode.ts')))
+
+  const sans = genererProjet({ dossier: join(tmp, 'rapport-sans-table'), table: false, rapport: true }).dossier
+  assert.doesNotMatch(lire(sans, 'src/App.vue'), /Tableau|@table/)
+})
+
+test('projet sans rapport', () => {
+  const { dossier } = genererProjet({ dossier: join(tmp, 'sans-rapport'), table: false })
+  assert.ok(!existsSync(join(dossier, 'src/components/EnteteRapport.vue')))
+  assert.ok(!existsSync(join(dossier, 'src/periode.ts')))
+})
+
 test('refuse un dossier non vide', () => {
   assert.throws(() => genererProjet({ dossier: join(tmp, 'avec-table'), table: false }), /n'est pas vide/)
 })

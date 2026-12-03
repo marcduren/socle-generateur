@@ -99,10 +99,10 @@ export function packageJson({ nom, table }) {
 
 /**
  * Crée le projet dans `dossier`.
- * @param {{ dossier: string, table: boolean }} options
+ * @param {{ dossier: string, table: boolean, rapport?: boolean }} options
  * @returns {{ dossier: string, nom: string }}
  */
-export function genererProjet({ dossier, table }) {
+export function genererProjet({ dossier, table, rapport = false }) {
   const cible = resolve(dossier)
   if (!dossierUtilisable(cible)) {
     throw new Error(`Le dossier ${cible} existe déjà et n'est pas vide.`)
@@ -112,6 +112,8 @@ export function genererProjet({ dossier, table }) {
 
   copier(join(racineModeles, 'base'), cible, options)
   if (table) copier(join(racineModeles, 'table'), cible, options)
+  // Le modèle rapport remplace App.vue : entête fixe avec la période (mois en cours).
+  if (rapport) copier(join(racineModeles, 'rapport'), cible, options)
   writeFileSync(join(cible, 'package.json'), JSON.stringify(packageJson(options), null, 2) + '\n')
 
   return { dossier: cible, nom: options.nom }
