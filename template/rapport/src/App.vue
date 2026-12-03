@@ -17,18 +17,18 @@ const libellePeriode = computed(() => `Du ${formater(debut.value)} au ${formater
 <template>
   <EnteteRapport v-model:debut="debut" v-model:fin="fin" titre="__TITRE__" />
 
-  <!-- pt-14 : hauteur de l'entête fixe (56 px). -->
-  <main class="mx-auto flex max-w-5xl flex-col gap-8 px-6 pt-14 pb-10">
+  <!-- --rapport-entete: 4rem -->
+  <main class="mx-auto flex container flex-col gap-8 px-6 pt-(--rapport-entete-hauteur) pb-10">
     <p class="mt-8 text-socle-text-muted">{{ libellePeriode }}</p>
 
-    <section class="rounded-socle-lg bg-socle-surface p-6 shadow-sm">
+    <section class="rounded-socle bg-socle-surface p-6 shadow-sm">
       <h2 class="mb-4 text-lg font-semibold">Rapport</h2>
       <p class="text-socle-text-muted">
         Modifiez <code>src/App.vue</code> pour afficher les données de la période choisie dans l'entête.
       </p>
     </section>
     <!-- @table -->
-    <section class="rounded-socle-lg bg-socle-surface p-6 shadow-sm"> <!-- @table -->
+    <section class="rounded-socle bg-socle-surface p-6 shadow-sm"> <!-- @table -->
       <h2 class="mb-4 text-lg font-semibold">Tableau</h2> <!-- @table -->
       <TableauExemple /> <!-- @table -->
     </section> <!-- @table -->

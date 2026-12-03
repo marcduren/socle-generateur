@@ -54,7 +54,7 @@ const exporter = () => downloadCsv(lignes.value, colonnes, 'commandes.csv')
   <div class="flex flex-col gap-4">
     <div class="flex flex-wrap items-end gap-3">
       <SocleInput v-model="recherche" class="max-w-xs" label="Rechercher" type="search" />
-      <button type="button" class="socle-button" @click="exporter">Exporter en CSV</button>
+      <button type="button" class="socle-button-link" @click="exporter">Exporter en CSV</button>
     </div>
 
     <SocleTable v-model:sort="tri" :columns="colonnes" caption="Commandes" storage-key="__NOM__:commandes" striped>

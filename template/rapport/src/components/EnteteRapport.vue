@@ -18,16 +18,25 @@ function changerDeMois(decalage: number) {
 
 <template>
   <header
-    class="fixed inset-x-0 top-0 z-10 flex h-14 items-center gap-4 border-b border-socle-border-subtle bg-socle-surface px-4 shadow-sm"
-  >
-    <h1 class="truncate text-lg font-semibold">{{ titre }}</h1>
+    class="fixed inset-x-0 top-0 z-10 flex h-(--rapport-entete-hauteur) items-center gap-4 border-b border-socle-border-subtle bg-entete-couleur px-4">
+    <h1 class="truncate text-lg font-semibold lg:min-w-60">{{ titre }}</h1>
 
-    <div class="ml-auto flex items-center gap-2">
-      <button type="button" class="socle-button" aria-label="Mois précédent" title="Mois précédent" @click="changerDeMois(-1)">‹</button>
-      <SocleDatePicker v-model="debut" class="w-44" aria-label="Début de la période" :max="fin ?? undefined" />
+    <div class="flex items-center gap-2">
+      <button type="button" class="socle-button-link hover:bg-black/5" aria-label="Mois précédent" title="Mois précédent" @click="changerDeMois(-1)">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m10 5-5 5 5 5M15.5 5l-5 5 5 5" />
+        </svg>        
+      </button>
+      <SocleDatePicker v-model="debut" class="w-50" aria-label="Début de la période" :max="fin ?? undefined" />
       <span class="text-socle-text-muted">au</span>
-      <SocleDatePicker v-model="fin" class="w-44" aria-label="Fin de la période" :min="debut ?? undefined" />
-      <button type="button" class="socle-button" aria-label="Mois suivant" title="Mois suivant" @click="changerDeMois(1)">›</button>
+      <SocleDatePicker v-model="fin" class="w-50" aria-label="Fin de la période" :min="debut ?? undefined" />
+      <button type="button" class="socle-button-link hover:bg-black/5" aria-label="Mois suivant" title="Mois suivant" @click="changerDeMois(1)">
+        <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m10 5 5 5-5 5M4.5 5l5 5-5 5" />
+        </svg>
+      </button>
     </div>
   </header>
 </template>

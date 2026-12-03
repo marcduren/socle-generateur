@@ -9,4 +9,9 @@
 :root {
   /* --socle-color-accent: var(--color-indigo-600); */
   /* --socle-radius: 0.25rem; */
+  --socle-table-font-size: var(--text-base);
+}
+@theme inline {
+  --rapport-entete-hauteur: 4rem; /* Correspond à la hauteur de l'en-tête fixe */
+  --color-entete-couleur: var(--color-slate-100);
 }
