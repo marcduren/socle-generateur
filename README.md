@@ -13,7 +13,7 @@ Sans argument, le générateur pose ses questions dans le terminal : nom du proj
 | Option | Effet |
 | --- | --- |
 | `[dossier]` | Dossier du projet, créé s'il n'existe pas. Il doit être vide (un `.git` seul est accepté). Le nom du paquet en est dérivé. |
-| `--rapport` / `--no-rapport` | Modèle rapport : entête fixe de 56 px avec la période du rapport, deux `SocleDatePicker` initialisés au premier et au dernier jour du mois en cours, et de part et d'autre des boutons pour passer au mois précédent ou suivant. |
+| `--rapport` / `--no-rapport` | Modèle rapport : entête fixe (hauteur `--rapport-entete-hauteur`, 4rem par défaut, dans `src/style.css`) avec la période du rapport, deux `SocleDatePicker` initialisés au premier et au dernier jour du mois en cours, et de part et d'autre des boutons pour passer au mois précédent ou suivant. |
 | `--table` / `--no-table` | Ajoute (ou non) socle-ui-table : dépendance, import CSS et exemple de tableau. |
 | `--install` / `--no-install` | Lance (ou non) l'installation des dépendances, avec le gestionnaire qui a lancé la commande (npm, pnpm, yarn…). |
 | `--git` / `--no-git` | Initialise (ou non) un dépôt Git, fichiers ajoutés à l'index. |
