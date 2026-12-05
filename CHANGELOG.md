@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 — 2026-12-05
+
+- `vite.config.ts` du modèle : `package.json` est importé avec l'attribut `with { type: 'json' }` (import par défaut, `pkg.version`) ; Vite n'avertit plus que la configuration est incompatible avec `configLoader: 'native'`.
+
 ## 0.3.1 — 2026-12-05
 
 - Projets générés avec socle-ui 0.12 (le modèle rapport utilise son export `version`).

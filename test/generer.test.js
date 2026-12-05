@@ -85,7 +85,7 @@ test('projet sans rapport', () => {
 
 test('__APP_VERSION__ défini et déclaré', () => {
   const { dossier } = genererProjet({ dossier: join(tmp, 'version-app'), table: false })
-  assert.match(lire(dossier, 'vite.config.ts'), /__APP_VERSION__: JSON\.stringify\(version\)/)
+  assert.match(lire(dossier, 'vite.config.ts'), /__APP_VERSION__: JSON\.stringify\(pkg\.version\)/)
   assert.match(lire(dossier, 'src/env.d.ts'), /declare const __APP_VERSION__: string/)
 })
 
