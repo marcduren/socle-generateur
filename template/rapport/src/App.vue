@@ -2,12 +2,14 @@
 import { computed, ref, useTemplateRef } from 'vue'
 import EnteteRapport from './composants/EnteteRapport.vue'
 import TableauExemple from './composants/TableauExemple.vue' // @table
-import { moisDe } from './periode'
+import { moisDe as periodeDe } from './periode' // @sans-annuel
+import { anneeDe as periodeDe } from './periode' // @annuel
 
-// Période initiale : le mois en cours, du premier au dernier jour.
-const moisCourant = moisDe()
-const debut = ref<string | null>(moisCourant.debut)
-const fin = ref<string | null>(moisCourant.fin)
+// Période initiale : le mois en cours, du premier au dernier jour. // @sans-annuel
+// Période initiale : l'année en cours, du 1er janvier au 31 décembre. // @annuel
+const periodeCourante = periodeDe()
+const debut = ref<string | null>(periodeCourante.debut)
+const fin = ref<string | null>(periodeCourante.fin)
 
 const jour = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long' })
 const formater = (d: string | null) => (d ? jour.format(new Date(`${d}T00:00`)) : '…')

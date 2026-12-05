@@ -17,3 +17,10 @@ export function moisDe(date: Date | string = new Date(), decalage = 0): Periode 
     fin: iso(new Date(d.getFullYear(), d.getMonth() + decalage + 1, 0)),
   }
 }
+
+/** Premier et dernier jour de l'année de `date` (aujourd'hui par défaut), décalée de `decalage` années. */
+export function anneeDe(date: Date | string = new Date(), decalage = 0): Periode {
+  const d = typeof date === 'string' ? new Date(`${date}T00:00`) : date
+  const annee = d.getFullYear() + decalage
+  return { debut: `${annee}-01-01`, fin: `${annee}-12-31` }
+}

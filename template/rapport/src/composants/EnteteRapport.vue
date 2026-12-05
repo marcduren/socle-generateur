@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { version as versionVue } from 'vue'
 import { SocleDatePicker, SoclePopover, version as versionSocleUi } from 'socle-ui'
-import { moisDe } from '../periode'
+import { moisDe as periodeDe } from '../periode' // @sans-annuel
+import { anneeDe as periodeDe } from '../periode' // @annuel
 
 /** Informations « À propos » (anciennement la page Apropos). */
 const versionApplication = __APP_VERSION__
@@ -12,11 +13,17 @@ defineProps<{ titre: string }>()
 const debut = defineModel<string | null>('debut', { required: true })
 const fin = defineModel<string | null>('fin', { required: true })
 
-/** Passe au mois précédent (-1) ou suivant (+1) de la date de début. */
-function changerDeMois(decalage: number) {
-  const mois = moisDe(debut.value ?? new Date(), decalage)
-  debut.value = mois.debut
-  fin.value = mois.fin
+/** Libellés des boutons de navigation. */
+const precedent = 'Mois précédent' // @sans-annuel
+const suivant = 'Mois suivant' // @sans-annuel
+const precedent = 'Année précédente' // @annuel
+const suivant = 'Année suivante' // @annuel
+
+/** Passe à la période (mois ou année) précédente (-1) ou suivante (+1) de la date de début. */
+function changerDePeriode(decalage: number) {
+  const periode = periodeDe(debut.value ?? new Date(), decalage)
+  debut.value = periode.debut
+  fin.value = periode.fin
 }
 const emits = defineEmits<{
   (e: 'actualiser'): void
@@ -29,7 +36,7 @@ const emits = defineEmits<{
     <h1 class="truncate text-lg font-semibold lg:min-w-60">{{ titre }}</h1>
 
     <div class="flex items-center gap-2">
-      <button type="button" class="socle-button-link hover:bg-black/5" aria-label="Mois précédent" title="Mois précédent" @click="changerDeMois(-1)">
+      <button type="button" class="socle-button-link hover:bg-black/5" :aria-label="precedent" :title="precedent" @click="changerDePeriode(-1)">
         <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m10 5-5 5 5 5M15.5 5l-5 5 5 5" />
@@ -38,7 +45,7 @@ const emits = defineEmits<{
       <SocleDatePicker v-model="debut" class="w-50" aria-label="Début de la période" :max="fin ?? undefined" />
       <span class="text-socle-text-muted">au</span>
       <SocleDatePicker v-model="fin" class="w-50" aria-label="Fin de la période" :min="debut ?? undefined" />
-      <button type="button" class="socle-button-link hover:bg-black/5" aria-label="Mois suivant" title="Mois suivant" @click="changerDeMois(1)">
+      <button type="button" class="socle-button-link hover:bg-black/5" :aria-label="suivant" :title="suivant" @click="changerDePeriode(1)">
         <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75"
           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="m10 5 5 5-5 5M4.5 5l5 5-5 5" />

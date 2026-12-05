@@ -1,5 +1,11 @@
 # Changelog
 
+## Non publié
+
+- Option `--periode mensuel|annuel` (question posée après celle du modèle rapport) : rapport sur le mois en cours (par défaut) ou sur l'année en cours ; les boutons de l'entête passent alors à l'année précédente / suivante. `src/periode.ts` exporte `anneeDe()` en plus de `moisDe()`.
+- Marqueurs conditionnels `@annuel` / `@sans-annuel` dans les modèles.
+- Correction : l'exemple de tableau est généré dans `src/composants/` (et non plus `src/components/`), comme l'attend `App.vue`.
+
 ## 0.2.1 — 2026-12-03
 
 - Modèle `--rapport` : hauteur et couleur de l'entête réglables dans `src/style.css` (`--rapport-entete-hauteur`, 4rem par défaut ; `--color-entete-couleur`), boutons mois précédent / suivant en icônes, contenu en largeur `container`.

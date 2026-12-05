@@ -8,9 +8,10 @@ const racineModeles = join(dirname(fileURLToPath(import.meta.url)), 'template')
 /**
  * Marqueur de ligne conditionnelle, en fin de ligne, dans la syntaxe de commentaire du fichier :
  * `// @table`, `/* @table *\/`, `<!-- @table -->` (ligne gardée seulement avec les tableaux)
- * ou `@sans-table` (ligne gardée seulement sans eux).
+ * ou `@sans-table` (ligne gardée seulement sans eux). De même `@annuel` / `@sans-annuel`
+ * pour la période du modèle rapport.
  */
-const marqueur = /\s*(?:\/\/|\/\*|<!--)\s*@(table|sans-table)\s*(?:\*\/|-->)?\s*$/
+const marqueur = /\s*(?:\/\/|\/\*|<!--)\s*@(sans-)?(table|annuel)\s*(?:\*\/|-->)?\s*$/
 
 /** Fichiers que npm renomme ou retire à la publication : on les stocke préfixés de `_`. */
 const renommages = { _gitignore: '.gitignore' }
@@ -37,15 +38,16 @@ export function nomDePaquet(nom) {
 /**
  * Applique les marqueurs conditionnels et les remplacements à un fichier texte.
  * @param {string} texte
- * @param {{ nom: string, titre: string, table: boolean }} options
+ * @param {{ nom: string, titre: string, table: boolean, annuel?: boolean }} options
  */
-export function transformer(texte, { nom, titre, table }) {
+export function transformer(texte, options) {
+  const { nom, titre } = options
   const lignes = []
   for (const ligne of texte.split('\n')) {
     const m = ligne.match(marqueur)
     if (!m) {
       lignes.push(ligne)
-    } else if ((m[1] === 'table') === table) {
+    } else if (!m[1] === Boolean(options[m[2]])) {
       lignes.push(ligne.slice(0, m.index))
     }
   }
@@ -99,20 +101,23 @@ export function packageJson({ nom, table }) {
 
 /**
  * Crée le projet dans `dossier`.
- * @param {{ dossier: string, table: boolean, rapport?: boolean }} options
+ * @param {{ dossier: string, table: boolean, rapport?: boolean, periode?: 'mensuel' | 'annuel' }} options
  * @returns {{ dossier: string, nom: string }}
  */
-export function genererProjet({ dossier, table, rapport = false }) {
+export function genererProjet({ dossier, table, rapport = false, periode = 'mensuel' }) {
+  if (!['mensuel', 'annuel'].includes(periode)) {
+    throw new Error(`Période inconnue : « ${periode} » (mensuel ou annuel).`)
+  }
   const cible = resolve(dossier)
   if (!dossierUtilisable(cible)) {
     throw new Error(`Le dossier ${cible} existe déjà et n'est pas vide.`)
   }
   const titre = basename(cible)
-  const options = { nom: nomDePaquet(titre), titre, table }
+  const options = { nom: nomDePaquet(titre), titre, table, annuel: periode === 'annuel' }
 
   copier(join(racineModeles, 'base'), cible, options)
   if (table) copier(join(racineModeles, 'table'), cible, options)
-  // Le modèle rapport remplace App.vue : entête fixe avec la période (mois en cours).
+  // Le modèle rapport remplace App.vue : entête fixe avec la période (mois ou année en cours).
   if (rapport) copier(join(racineModeles, 'rapport'), cible, options)
   writeFileSync(join(cible, 'package.json'), JSON.stringify(packageJson(options), null, 2) + '\n')
 

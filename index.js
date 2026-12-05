@@ -12,11 +12,12 @@ const aide = `Utilisation : socle-generateur [dossier] [options]
 Crée un projet Vite + Vue 3 + Tailwind CSS v4 + socle-ui.
 
 Options :
-  --rapport / --no-rapport    Modèle rapport : entête fixe avec la période (début et fin du mois)
+  --rapport / --no-rapport    Modèle rapport : entête fixe avec la période (début et fin du mois ou de l'année)
+  --periode <mensuel|annuel>  Période du modèle rapport : mois en cours (défaut) ou année en cours
   --table / --no-table        Ajoute (ou non) les tableaux socle-ui-table
   --install / --no-install    Installe (ou non) les dépendances
   --git / --no-git            Initialise (ou non) un dépôt Git
-  -y, --yes                   Sans question : réponses par défaut (dossier mon-app, sans rapport, sans tableaux, installation, Git)
+  -y, --yes                   Sans question : réponses par défaut (dossier mon-app, sans rapport, mensuel, sans tableaux, installation, Git)
   -h, --help                  Affiche cette aide
   -v, --version               Affiche la version
 
@@ -28,6 +29,7 @@ const { values, positionals } = parseArgs({
   options: {
     table: { type: 'boolean' },
     rapport: { type: 'boolean' },
+    periode: { type: 'string' },
     install: { type: 'boolean' },
     git: { type: 'boolean' },
     yes: { type: 'boolean', short: 'y' },
@@ -69,14 +71,26 @@ while (!dossier || !dossierUtilisable(dossier)) {
   dossier = await demander('Nom du projet :', 'mon-app')
 }
 
-const rapport = values.rapport ?? (interactif ? await confirmer('Utiliser le modèle rapport (entête avec la période) ?', false) : false)
+// --periode seul implique le modèle rapport.
+const rapport = values.rapport ?? (values.periode ? true : interactif ? await confirmer('Utiliser le modèle rapport (entête avec la période) ?', false) : false)
+const periodes = { m: 'mensuel', mensuel: 'mensuel', mois: 'mensuel', a: 'annuel', annuel: 'annuel', annee: 'annuel', année: 'annuel' }
+let periode = values.periode ? periodes[values.periode.toLowerCase()] : 'mensuel'
+if (!periode) {
+  console.error(styleText('red', `Période inconnue : « ${values.periode} » (mensuel ou annuel).`))
+  process.exit(1)
+}
+while (rapport && interactif && !values.periode) {
+  periode = periodes[(await demander('Rapport mensuel ou annuel (m/a) ?', 'm')).toLowerCase()]
+  if (periode) break
+  console.error(styleText('red', 'Répondez m (mensuel) ou a (annuel).'))
+}
 const table = values.table ?? (interactif ? await confirmer('Ajouter les tableaux (socle-ui-table) ?', false) : false)
 const installer = values.install ?? (interactif ? await confirmer(`Installer les dépendances (${gestionnaire} install) ?`, true) : true)
 const git = values.git ?? (interactif ? await confirmer('Initialiser un dépôt Git ?', true) : true)
 rl?.close()
 
-const { dossier: cible } = genererProjet({ dossier, table, rapport })
-const extras = [rapport && 'modèle rapport', table && 'socle-ui-table'].filter(Boolean)
+const { dossier: cible } = genererProjet({ dossier, table, rapport, periode })
+const extras = [rapport && `modèle rapport ${periode}`, table && 'socle-ui-table'].filter(Boolean)
 console.log(`\nProjet créé dans ${gras(cible)}${extras.length ? `, avec ${extras.join(' et ')}` : ''}.`)
 
 function lancer(commande, args) {

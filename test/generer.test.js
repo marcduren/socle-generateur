@@ -19,6 +19,10 @@ test('transformer : marqueurs conditionnels', () => {
   const src = 'a\nb // @table\nc /* @sans-table */\n<!-- @table -->\n__NOM__'
   assert.equal(transformer(src, { nom: 'x', titre: 'X', table: true }), 'a\nb\n\nx')
   assert.equal(transformer(src, { nom: 'x', titre: 'X', table: false }), 'a\nc\nx')
+
+  const periode = 'm // @sans-annuel\na // @annuel'
+  assert.equal(transformer(periode, { nom: 'x', titre: 'X', table: false }), 'm')
+  assert.equal(transformer(periode, { nom: 'x', titre: 'X', table: false, annuel: true }), 'a')
 })
 
 test('projet sans tableaux', () => {
@@ -47,14 +51,30 @@ test('projet avec tableaux', () => {
 test('modèle rapport', () => {
   const { dossier } = genererProjet({ dossier: join(tmp, 'rapport'), table: true, rapport: true })
   const app = lire(dossier, 'src/App.vue')
-  assert.match(app, /<EnteteRapport v-model:debut="debut" v-model:fin="fin" titre="rapport" \/>/)
+  assert.match(app, /<EnteteRapport v-model:debut="debut" v-model:fin="fin" titre="rapport"/)
   assert.match(app, /<TableauExemple \/>\n/)
-  assert.doesNotMatch(app, /@table/)
-  assert.match(lire(dossier, 'src/composants/EnteteRapport.vue'), /class="fixed inset-x-0 top-0 z-10 flex h-14/)
+  assert.match(app, /import \{ moisDe as periodeDe \} from '.\/periode'\n/)
+  assert.doesNotMatch(app, /@table|annuel|anneeDe/)
+  const entete = lire(dossier, 'src/composants/EnteteRapport.vue')
+  assert.match(entete, /class="fixed inset-x-0 top-0 z-10 flex h-\(--rapport-entete-hauteur\)/)
+  assert.match(entete, /const precedent = 'Mois précédent'\n/)
+  assert.doesNotMatch(entete, /annuel|Année/)
   assert.ok(existsSync(join(dossier, 'src/periode.ts')))
 
   const sans = genererProjet({ dossier: join(tmp, 'rapport-sans-table'), table: false, rapport: true }).dossier
   assert.doesNotMatch(lire(sans, 'src/App.vue'), /Tableau|@table/)
+})
+
+test('modèle rapport annuel', () => {
+  const { dossier } = genererProjet({ dossier: join(tmp, 'rapport-an'), table: false, rapport: true, periode: 'annuel' })
+  const app = lire(dossier, 'src/App.vue')
+  assert.match(app, /import \{ anneeDe as periodeDe \} from '.\/periode'\n/)
+  assert.match(app, /l'année en cours/)
+  assert.doesNotMatch(app, /annuel|moisDe|mois en cours/)
+  const entete = lire(dossier, 'src/composants/EnteteRapport.vue')
+  assert.match(entete, /const precedent = 'Année précédente'\n/)
+  assert.doesNotMatch(entete, /annuel|Mois/)
+  assert.throws(() => genererProjet({ dossier: join(tmp, 'x'), table: false, rapport: true, periode: 'hebdo' }), /Période inconnue/)
 })
 
 test('projet sans rapport', () => {
