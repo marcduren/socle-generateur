@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import FormulaireExemple from './components/FormulaireExemple.vue'
-import TableauExemple from './components/TableauExemple.vue' // @table
+import FormulaireExemple from './composants/FormulaireExemple.vue'
+import TableauExemple from './composants/TableauExemple.vue' // @table
 </script>
 
 <template>

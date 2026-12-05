@@ -19,8 +19,8 @@ npm run preview    # aperçu du build
 | --- | --- |
 | `src/style.css` | Feuille principale : Tailwind, socle-ui, et la redéfinition des tokens `--socle-*` |
 | `src/App.vue` | Page d'accueil |
-| `src/components/FormulaireExemple.vue` | Exemple de formulaire (champ, liste, date, dialogue) |
-| `src/components/TableauExemple.vue` | Exemple de tableau trié, filtré, avec total et export CSV | <!-- @table -->
+| `src/composants/FormulaireExemple.vue` | Exemple de formulaire (champ, liste, date, dialogue) |
+| `src/composants/TableauExemple.vue` | Exemple de tableau trié, filtré, avec total et export CSV | <!-- @table -->
 
 Les exemples peuvent être supprimés sans rien changer d'autre.
 

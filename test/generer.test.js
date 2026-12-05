@@ -28,7 +28,7 @@ test('projet sans tableaux', () => {
   assert.ok(pkg.dependencies['socle-ui'])
   assert.equal(pkg.dependencies['socle-ui-table'], undefined)
   assert.ok(existsSync(join(dossier, '.gitignore')))
-  assert.ok(!existsSync(join(dossier, 'src/components/TableauExemple.vue')))
+  assert.ok(!existsSync(join(dossier, 'src/composants/TableauExemple.vue')))
   assert.doesNotMatch(lire(dossier, 'src/style.css'), /socle-ui-table|@table/)
   assert.doesNotMatch(lire(dossier, 'src/App.vue'), /Tableau|@table/)
   assert.match(lire(dossier, 'index.html'), /<title>Sans Table<\/title>/)
@@ -38,7 +38,7 @@ test('projet avec tableaux', () => {
   const { dossier } = genererProjet({ dossier: join(tmp, 'avec-table'), table: true })
   const pkg = JSON.parse(lire(dossier, 'package.json'))
   assert.ok(pkg.dependencies['socle-ui-table'])
-  assert.ok(existsSync(join(dossier, 'src/components/TableauExemple.vue')))
+  assert.ok(existsSync(join(dossier, 'src/composants/TableauExemple.vue')))
   assert.match(lire(dossier, 'src/style.css'), /@import "socle-ui-table\/tailwind.css";\n/)
   assert.match(lire(dossier, 'src/App.vue'), /<TableauExemple \/>\n/)
   assert.doesNotMatch(lire(dossier, 'src/App.vue'), /@table/)
@@ -50,7 +50,7 @@ test('modèle rapport', () => {
   assert.match(app, /<EnteteRapport v-model:debut="debut" v-model:fin="fin" titre="rapport" \/>/)
   assert.match(app, /<TableauExemple \/>\n/)
   assert.doesNotMatch(app, /@table/)
-  assert.match(lire(dossier, 'src/components/EnteteRapport.vue'), /class="fixed inset-x-0 top-0 z-10 flex h-14/)
+  assert.match(lire(dossier, 'src/composants/EnteteRapport.vue'), /class="fixed inset-x-0 top-0 z-10 flex h-14/)
   assert.ok(existsSync(join(dossier, 'src/periode.ts')))
 
   const sans = genererProjet({ dossier: join(tmp, 'rapport-sans-table'), table: false, rapport: true }).dossier
@@ -59,7 +59,7 @@ test('modèle rapport', () => {
 
 test('projet sans rapport', () => {
   const { dossier } = genererProjet({ dossier: join(tmp, 'sans-rapport'), table: false })
-  assert.ok(!existsSync(join(dossier, 'src/components/EnteteRapport.vue')))
+  assert.ok(!existsSync(join(dossier, 'src/composants/EnteteRapport.vue')))
   assert.ok(!existsSync(join(dossier, 'src/periode.ts')))
 })
 

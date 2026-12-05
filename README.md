@@ -41,7 +41,7 @@ mon-app/
     ├── style.css           @import "tailwindcss" puis "socle-ui/tailwind.css" (+ "socle-ui-table/tailwind.css")
     ├── App.vue             (avec --rapport : entête fixe + contenu du rapport)
     ├── periode.ts          (avec --rapport) premier et dernier jour d'un mois
-    └── components/
+    └── composants/
         ├── FormulaireExemple.vue
         ├── EnteteRapport.vue    (avec --rapport)
         └── TableauExemple.vue   (avec --table)
