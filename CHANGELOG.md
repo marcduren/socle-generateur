@@ -1,6 +1,6 @@
 # Changelog
 
-## Non publié
+## 0.3.0 — 2026-12-05
 
 - Option `--periode mensuel|annuel` (question posée après celle du modèle rapport) : rapport sur le mois en cours (par défaut) ou sur l'année en cours ; les boutons de l'entête passent alors à l'année précédente / suivante. `src/periode.ts` exporte `anneeDe()` en plus de `moisDe()`.
 - Marqueurs conditionnels `@annuel` / `@sans-annuel` dans les modèles.
