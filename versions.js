@@ -3,7 +3,7 @@
  * À mettre à jour à chaque nouvelle version de socle-ui ou de socle-ui-table.
  */
 export const versions = {
-  'socle-ui': '^0.11.0',
+  'socle-ui': '^0.12.0',
   'socle-ui-table': '^0.3.0',
   vue: '^3.5.0',
   '@tailwindcss/vite': '^4.3.0',

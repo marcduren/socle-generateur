@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 — 2026-12-05
+
+- Projets générés avec socle-ui 0.12 (le modèle rapport utilise son export `version`).
+- Correction : `__APP_VERSION__` est défini dans `vite.config.ts` (version de `package.json`) et déclaré dans `src/env.d.ts` ; un projet `--rapport` ne passait pas `npm run build`.
+
 ## 0.3.0 — 2026-12-05
 
 - Option `--periode mensuel|annuel` (question posée après celle du modèle rapport) : rapport sur le mois en cours (par défaut) ou sur l'année en cours ; les boutons de l'entête passent alors à l'année précédente / suivante. `src/periode.ts` exporte `anneeDe()` en plus de `moisDe()`.
